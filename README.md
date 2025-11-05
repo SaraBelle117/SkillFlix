@@ -27,8 +27,12 @@
 
 ## Team Members & Roles
 
-- Member 1: Responsibilities
-- Member 2: Responsibilities
+Member 1 - Sara Theriault: Responsibilities
+- Home (Browse Course) View
+- Enrollment Form View
+Member 2 - Griffin Volquartsen: Responsibilities
+- Course Details View
+- Payment & Confirmation View
 
 ## Design Summary
 
