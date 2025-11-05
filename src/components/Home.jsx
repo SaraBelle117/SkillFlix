@@ -1,1 +1,1 @@
-// Home.jsx
+// Home.jsx (By Sara Theriault)

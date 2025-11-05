@@ -38,7 +38,7 @@ Member 2 - Griffin Volquartsen: Responsibilities
 
 - Mention design ideas, responsiveness, or Tailwind usage briefly.
 
-## Demo
+## Demo Video
 
 - Add the link to your 3-minute demo video here.
 
