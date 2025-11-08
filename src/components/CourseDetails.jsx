@@ -24,9 +24,6 @@ function CourseDetails() {
      <div>
        <h1>{course.title}</h1>
        <p>{course.instructor}</p>
-
-       <iframe src={course.videoURL} frameborder="0"></iframe>   
-
        <p>{course.description}</p>
        <p>Duration: {course.duration}</p>
        <p>${course.price}</p>
