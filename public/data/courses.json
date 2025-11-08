@@ -1,0 +1,163 @@
+[
+    {
+        "id": "SE-309",
+        "category": "Software Development",
+        "title": "Software Development Practices",
+        "instructor": "Simanta Mitra",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/SE-309.png",
+        "description": "Practical introduction to methods for managing software development. Software engineering concepts, practices and tools. Requirements analysis, structured and object-oriented design, coding, testing, and maintenance. Software process models, software tools and environments. Programming projects that provide exposure to information management techniques, client/server model, networking and communication."
+    },
+    {
+        "id": "COMS-327",
+        "category": "Software Development",
+        "title": "Advanced Programming Techniques",
+        "instructor": "James Lathrope",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-327.png",
+        "description": "Hands-on study of programming in C and C++. Covers Unix development, compiler stages, source code organization, and use of libraries. Program design using C and C++ with emphasis on pointers, memory management, header/make files, debugging, and build tools. Introduction to object-oriented programming in C++ including classes, inheritance, polymorphism, templates, exceptions, and the Standard Template Library (STL). Programming projects provide experience in writing, organizing, and debugging medium-to-large programs using both C and C++."
+    },
+    {
+        "id": "SE-319",
+        "category": "Software Development",
+        "title": "Construction of User Interfaces",
+        "instructor": "Sarfaraz Ahmed Mohammed",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/SE-319.png",
+        "description": "Overview of user interface design. Evaluation and testing of user interfaces. Review of principles of object orientation, object oriented design and analysis using UML in the context of user interface design. Design of windows, menus and commands. Developing Web and Windows-based user-interfaces. Event-driven programming. Introduction to Frameworks and APIs for the construction of user interfaces. "
+    },
+    {
+        "id": "COMS-571",
+        "category": "AI & ML",
+        "title": "Responsible AI: Risk Management in Data Driven Discovery",
+        "instructor": "Wallapak Tavanapong",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-571.png",
+        "description": "Risk assessment and mitigation mechanisms of various stages of machine learning/data science lifecycles with the emphasis on the early stages: study design, data acquisition, exploratory data analysis, feature engineering, modeling and training, and model evaluation. Case studies of machine learning/data science lifecycles used in application domains along with methods for risk assessment and mitigation. DS 2020 recommended."
+    },
+    {
+        "id": "MATH-165",
+        "category": "Math",
+        "title": "Calculus I",
+        "instructor": "Paul Barloon",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/MATH-165.png",
+        "description": "Concepts of limits, continuity, and differentiation of functions. Evaluation of limits, one-sided limits, and limits involving trigonometric forms and infinity; identification of asymptotes and discontinuities. Definition and computation of derivatives, including higher-order derivatives, and interpretation of derivatives as rates of change. Rules for differentiation, implicit differentiation, related rates, inverse and logarithmic differentiation, and linearization. Applications of derivatives to tangent lines, curve analysis, and optimization, including the Mean Value Theorem, classification of critical points, and graph sketching. Introduction to integration, antiderivatives, Riemann sums, the Fundamental Theorem of Calculus, and basic substitution. Applications of definite integrals to area, average value, motion, and initial value problems. Includes L’Hôpital’s Rule, Newton’s Method, separable differential equations, and hyperbolic functions."
+    },
+    {
+        "id": "MATH-166",
+        "category": "Math",
+        "title": "Calculus II",
+        "instructor": "Paul Barloon",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/MATH-166.png",
+        "description": "Applications of integration to geometry and physics. Volumes of solids using cross-sections and solids of revolution (disk, washer, and cylindrical shell methods). Arc length, surface area of revolution, work, fluid force, and moments, centers of mass, and centroids. Parametric and polar representations of curves; conversion between forms; tangent lines, area, and arc length in parametric and polar coordinates. Techniques of integration including integration by parts, trigonometric integrals, trigonometric substitution, and partial fractions. Numerical approximation of integrals with error estimates. Improper integrals and tests for convergence. Sequences and infinite series, including geometric and telescoping series, power series, Taylor and Maclaurin series, radius and interval of convergence, and series-based approximations."
+    },
+    {
+        "id": "MATH-267",
+        "category": "Math",
+        "title": "Elementary Differential Equations & Laplace Transforms",
+        "instructor": "Paul Stinga",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/MATH-267.png",
+        "description": "Study of ordinary differential equations and their applications. Techniques for solving first-order ODEs, including separable equations, linear equations, and integrating factors, with applications to models in population dynamics, motion, reactor mixing, spring-mass systems, and finance. Solutions of higher-order linear ODEs with constant coefficients, homogeneous and non-homogeneous, using characteristic equations, undetermined coefficients, and variation of parameters. Introduction to systems of differential equations and linear systems using eigenvalues, eigenvectors, and fundamental matrices, with emphasis on existence, uniqueness, stability, and qualitative behavior of solutions."
+    },
+    {
+        "id": "MATH-207",
+        "category": "Math",
+        "title": "Linear Algebra",
+        "instructor": "Eli Stines",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/MATH-207.png",
+        "description": "Systems of linear equations, determinants, vector spaces, linear transformations, orthogonality, least-squares methods, eigenvalues and eigenvectors. Emphasis on applications and techniques. "
+    },
+    {
+        "id": "STAT-330",
+        "category": "Math",
+        "title": "Probability & Statistics for Computer Science",
+        "instructor": "Alan Moore",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/STAT-330.png",
+        "description": "Topics from probability and statistics applicable to computer science. Basic probability; Random variables and their distributions; Stochastic processes including Markov chains; Queuing models; Basic statistical inference; Introduction to regression."
+    },
+    {
+        "id": "SE-185",
+        "category": "Software Development",
+        "title": "Problem Solving in Software Engineering",
+        "instructor": "Md Maruf Ahamed",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/SE-185.png",
+        "description": "Introduction to software engineering and computer programming. Systematic thinking process for problem solving in the context of software engineering. Group problem solving. Solving software engineering problems and presenting solutions through computer programs, written documents and oral presentations. Introduction to principles of programming, software design, and extensive practice in design, writing, running, debugging, and reasoning about programs."
+    },
+    {
+        "id": "COMS-227",
+        "category": "Software Development",
+        "title": "Object-oriented Programming",
+        "instructor": "Ambrose Laing",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-227.png",
+        "description": "Computer programming using objects as the mechanism for modularity, abstraction, and code reuse. Instance variables, methods, and encapsulation. Review of control structures for conditionals and iteration. Developing algorithms on strings, arrays, and lists. Recursion, searching, and sorting. Text parsing and file I/O. Interfaces, inheritance, polymorphism, and abstract classes. Exception handling. Tools for unit testing and debugging. Emphasis on a disciplined approach to specification, code development, and testing. Course intended for Com S majors. Many introductory programming courses have a similar list of topics, but cover them with less depth and with less attention to the discipline of specification and testing, and have shorter programming assignments. The main purpose of this course is to build your skill and proficiency in programming."
+    },
+    {
+        "id": "COMS-228",
+        "category": "Software Development",
+        "title": "Introduction to Data Structures",
+        "instructor": "Georgi Batinov",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-228.png",
+        "description": "An object-oriented approach to data structures and algorithms. Object-oriented analysis, design, and programming, with emphasis on data abstraction, inheritance and subtype polymorphism, and generics. Abstract data type specification and correctness. Collections including lists, stacks, queues, trees, heaps, maps, hash tables, and graphs. Big-O notation and algorithm analysis. Searching and sorting. Graph search and shortest path algorithms. Emphasis on object-oriented design, writing and documenting medium-sized programs."
+    },
+    {
+        "id": "COMS-572",
+        "category": "AI & ML",
+        "title": "Principles of Artificial Intelligence",
+        "instructor": "Yan-Bin Jia",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-572.png",
+        "description": "Basic principles, techniques, and applications of artificial intelligence. Specification, design, implementation, and applications of intelligent agents. Computational models of intelligent behavior, including problem solving, knowledge representation and reasoning, planning, decision making, learning, perception, and communication. Artificial intelligence programming. Term project and written report for graduate credit."
+    },
+    {
+        "id": "COMS-573",
+        "category": "AI & ML",
+        "title": "Machine Learning",
+        "instructor": "Hongyang Gao",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-573.png",
+        "description": "Basic principles, techniques, and applications of machine learning. Design, analysis, theoretical foundation, implementation, and applications of learning algorithms. Selected machine learning techniques in supervised learning, unsupervised learning, and reinforcement learning, including Bayesian decision theory, computational learning theory, decision trees, linear models, support vector machines, artificial neural networks, instance-based learning, probabilistic graphical models, ensemble learning, clustering algorithms, dimensionality reduction and feature selection. Selected applications in data mining and pattern recognition."
+    },
+    {
+        "id": "COMS-574",
+        "category": "AI & ML",
+        "title": "Introduction to Machine Learning",
+        "instructor": "Bowen Weng",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-574.png",
+        "description": "Introduction to concepts, tools and techniques of machine learning for applications. Selected machine learning algorithms in practical data mining tasks such as classification, regression, and clustering, e.g., association rules, decision trees, linear models, Bayesian learning, support vector machines, artificial neural networks, instance-based learning, probabilistic graphical models, ensemble learning, and c lustering algorithms. Selected applications in data mining and pattern recognition."
+    },
+    {
+        "id": "COMS-578",
+        "category": "AI & ML",
+        "title": "Optimization for Machine Learning",
+        "instructor": "Jia (Kevin) Liu",
+        "duration": "2h 30m",
+        "price": 15.99,
+        "thumbnail": "/assets/COMS-578.png",
+        "description": "Advances in optimization theory and algorithms with evolving applications for machine learning. Theoretical foundations at the intersection of optimization and machine learning to conduct advanced research in machine learning and related fields. Emphasis on proof techniques for optimization algorithms in machine learning."
+    }
+
+]
