@@ -9,9 +9,9 @@ function OrderSummary({course, user}) {
 
     return (
         <div>
-            <h2>Order Summary</h2>
+            <h2 className="text-2xl font-bold mb-4">Order Summary</h2>
             <p>Course: {course.title}</p>
-            <p>Price: {course.price}</p>
+            <p>Price: ${course.price}</p>
             <p>Name: {user.name}</p>
             <p>Email: {user.email}</p>
         </div>
