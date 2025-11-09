@@ -1,6 +1,8 @@
+
 // Home.jsx (By Sara Theriault)
 import { useEffect, useState } from "react";
 import CategoryRow from "./CategoryRow.jsx";
+import CourseDetails from "./CourseDetails.jsx";
 
 const order = ["Software Development", "Math", "AI & ML"];
 
@@ -13,6 +15,7 @@ const groupByCategory = (list) =>
 export default function Home () {
     const [courses, setCourses] = useState(null);
     const [error, setError] = useState(null);
+    const [selectedCourse, setSelectedCourse] = useState(null);
 
     useEffect(() => {
         fetch("/data/courses.json")
@@ -28,12 +31,18 @@ export default function Home () {
 
     return (
         <div className="text-white p-6">
-        <h1 className="text-3xl font-bold mb-4">SkillFlix</h1>
-        <p>Browse courses by category</p>
+        {selectedCourse ? (
+            <CourseDetails course={selectedCourse} onBack={() => setSelectedCourse(null)} />
+        ) : (
+            <>
+            <h1 className="text-3xl font-bold mb-4">SkillFlix</h1>
+            <p>Browse courses by category</p>
 
-        {order.map(cat => <CategoryRow key={cat} label={cat} items={groups[cat]} />)}
-        {Object.keys(groups).filter(cat => !order.includes(cat))
-            .map(cat => <CategoryRow key={cat} label={cat} items={groups[cat]} />)}
+            {order.map(cat => <CategoryRow key={cat} label={cat} items={groups[cat]} onSelect={setSelectedCourse} />)}
+            {Object.keys(groups).filter(cat => !order.includes(cat))
+                .map(cat => <CategoryRow key={cat} label={cat} items={groups[cat]} onSelect={setSelectedCourse} />)}
+            </>
+        )}
         </div>
     );
 }
