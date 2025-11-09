@@ -1,6 +1,6 @@
 // CourseDetails - Author: Griffin Volquartsen
 import {Link} from 'react-router-dom';
-
+import PaymentConfirmation from './PaymentConfirmation';
 function CourseDetails({ course, onBack }) {
 
     if (!course) {
