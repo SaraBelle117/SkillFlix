@@ -1,6 +1,4 @@
-<<<<<<< Updated upstream
-// Home.jsx
-=======
+
 // Home.jsx (By Sara Theriault)
 import { useEffect, useState } from "react";
 import CategoryRow from "./CategoryRow.jsx";
@@ -48,4 +46,3 @@ export default function Home () {
         </div>
     );
 }
->>>>>>> Stashed changes
