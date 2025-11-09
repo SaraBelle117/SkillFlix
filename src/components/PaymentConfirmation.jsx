@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import OrderSummary from './OrderSummary';
 
-function PaymentView() {
+function PaymentConfirmation() {
     
     const location = useLocation();
     const { course, user } = location.state || { course: {}, user: {} };
@@ -164,4 +164,4 @@ function PaymentView() {
     );
 }
 
-export default PaymentView
+export default PaymentConfirmation
