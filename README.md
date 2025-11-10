@@ -24,8 +24,8 @@ This project was built for SE/COM S 3190 (Construction of User Interfaces). The 
 ## Setup Instructions
 
 - Clone the Repository: 
-git clone [Your-GitLab-Repo-URL]
-cd [repository-folder-name]
+git clone https://git.las.iastate.edu/se-coms-3190/fall-2025/assignment-2/MS_17.git
+cd MS_17
 - How to install dependencies:
 npm install
 - How to run the app:
