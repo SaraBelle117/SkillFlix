@@ -7,6 +7,7 @@ SkillFlix is a lightweight, single-page web application for browsing and enrolli
 ## Purpose
 
 This project was built for SE/COM S 3190 (Construction of User Interfaces). The primary goal was to apply and demonstrate proficiency in front-end development by building a multi-page React application.
+
 -Key Learning Outcomes:
   - Managing component state and side effects using React Hooks (useState, useEffect).
   - Creating a responsive and modern UI with Tailwind CSS.
