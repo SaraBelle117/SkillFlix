@@ -11,7 +11,7 @@ export default function CategoryRow({ label, items = [], onSelect}){
             <div className="overflow-x-auto">
                 <div className="flex gap-4 pr-4">
                     {items.map(c => (
-                        <CourseCard key={c.id} {...c} />
+                        <CourseCard key={c.id} {...c} onSelect={() => onSelect(c)} />
                     ))}
                 </div>
             </div>

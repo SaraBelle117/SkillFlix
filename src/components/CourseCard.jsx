@@ -1,6 +1,6 @@
 //CourseCard.jsx
 
-export default function CourseCard({title, instructor, thumbnail}){
+export default function CourseCard({title, instructor, thumbnail, onSelect}){
     return(
         <div className="w-56 flex-shrink-0 bg-zinc-900 rounded-xl overflow-hidden shadow hover:shadow-lg transition flex flex-col">
             <img src={thumbnail || "/p1.png"} alt={title} className="h-32 w-full object-cover" />
