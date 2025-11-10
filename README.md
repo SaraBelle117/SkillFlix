@@ -36,6 +36,7 @@ npm run dev
 Member 1 - Sara Theriault: Responsibilities
 - Home (Browse Course) View
 - Enrollment Form View
+
 Member 2 - Griffin Volquartsen: Responsibilities
 - Course Details View
 - Payment & Confirmation View
