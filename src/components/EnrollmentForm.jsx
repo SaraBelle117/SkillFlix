@@ -1,5 +1,6 @@
 // EnrollmentForm.jsx (by Sara Theriault)
 import {useEffect, useState, useMemo} from "react";
+import {useParams, useNavigate} from "react-router-dom";
 
 export default function EnrollmentForm(){
     //form fields
@@ -9,15 +10,21 @@ export default function EnrollmentForm(){
     const [year, setYear] = useState("");
     const [courseId, setCourseId] = useState("");
     const [phone, setPhone] = useState("");
+    const [preferredTimes, setPreferredTimes] = useState("No preference");
+    const [mode, setMode] = useState("");
+    const [notes, setNotes] = useState("");
 
     //for form submission
     const [submitted, setSubmitted] = useState(false);
-    const [confirmation, setConfirmation] = useState(false);
+    const [confirmation, setConfirmation] = useState(null);
 
     //load courses from /public/data/courses.json
     const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
+
+    const {id} = useParams();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const ac = new AbortController();
@@ -39,6 +46,12 @@ export default function EnrollmentForm(){
         })();
         return () => ac.abort();
     }, []);
+
+    useEffect(() => {
+        if(!id || !courses.length) return;
+        const found = courses.find(c => c.id === id);
+        if(found) setCourseId(found.id);
+    }, [id, courses]);
 
     //indicies & options
     const byId = useMemo(
@@ -93,8 +106,17 @@ export default function EnrollmentForm(){
         const selected = byId[courseId];
         if(!selected) return;
 
-        setConfirmation({ studentName, email, major, year, 
-            courseId: selected.id, courseTitle: selected.title, phone});
+        setConfirmation({ 
+            studentName, 
+            email, 
+            major, 
+            year, 
+            courseId: selected.id, 
+            courseTitle: selected.title, 
+            phone,
+            preferredTimes,
+            notes,
+            mode});
         setSubmitted(true);
 
         setStudentName("");
@@ -110,7 +132,28 @@ export default function EnrollmentForm(){
         setConfirmation(null);
     }
 
-    {/* Upon completed form */}
+    function handleProceedToPayment(){
+        if(!confirmation) return;
+        navigate(`/course/${confirmation.courseId}/pay`, {
+            state: {
+                studentName: confirmation.studentName,
+                email: confirmation.email,
+                major: confirmation.major,
+                year: confirmation.year,
+                courseId: confirmation.courseId,
+                courseTitle: confirmation.courseTitle,
+                phone: confirmation.phone,
+                preferredTimes: confirmation.preferredTimes,
+                notes: confirmation.notes,
+                mode: confirmation.mode
+            },
+        });
+    }
+
+    if(loading) return <div className="p-6 text-zinc-300">Loading...</div>;
+    if(loadError) return <div className="p-6 text-red-400">Error: {loadError}</div>;
+
+    // Upon completed form 
     if(submitted && confirmation){
         return (
             <div className="min-h-[60vh] flex items-start justify-center p-6">
@@ -144,12 +187,29 @@ export default function EnrollmentForm(){
                                     <dt className="text-sm text-zinc-400">Phone</dt>
                                     <dd className="col-span-2 text-sm text-white">{confirmation.phone}</dd>
                                 </div>
+                                <div className="py-3 grid grid-cols-3 gap-4">
+                                    <dt className="text-sm text-zinc-400">Delivery</dt>
+                                    <dd className="col-span-2 text-sm text-white">{confirmation.mode}</dd>
+                                </div>
+                                <div className="py-3 grid grid-cols-3 gap-4">
+                                    <dt className="text-sm text-zinc-400">Preferred times</dt>
+                                    <dd className="col-span-2 text-sm text-white">{confirmation.preferredTimes || "—"}</dd>
+                                </div>
+                                <div className="py-3 grid grid-cols-3 gap-4">
+                                    <dt className="text-sm text-zinc-400">Notes</dt>
+                                    <dd className="col-span-2 text-sm text-white whitespace-pre-wrap">
+                                    {confirmation.notes || "—"}
+                                    </dd>
+                                </div>
                             </dl>
                         </div> 
                         {/* Button */}
-                        <div className="px-6 py-4 border-t border-zinc-800 flex justify-center">
-                            <button className="bg-rose-500 hover:bg-rose-600 p-2 rounded font-semibold" 
-                                onClick={handleBack}>Back to form
+                        <div className="px-6 py-4 border-t border-zinc-800 flex justify-center gap-3">
+                            <button type="button" className="bg-rose-500 hover:bg-rose-600 p-2 rounded font-semibold" onClick={handleBack}>
+                                Back to form
+                            </button>
+                            <button type="button" className="bg-rose-500 hover:bg-rose-600 p-2 rounded font-semibold" onClick={handleProceedToPayment}>
+                                Proceed to Payment
                             </button>
                         </div>
                 </div>
@@ -157,7 +217,7 @@ export default function EnrollmentForm(){
         );
     }
 
-    {/* Enrollment Form*/}
+    // Enrollment Form
     return(
         <div className="p-6">
             <div className="w-full max-w-xl mx-auto bg-zinc-900/70 rounded-2xl shadow-lg">
@@ -165,8 +225,12 @@ export default function EnrollmentForm(){
                     <h1 className="text-2xl font-bold text-center text-white mb-4">Enrollment Form</h1>
                 </div>
             <form className="px-6 py-5 space-y-4" onSubmit={handleSubmit}>
-                {/* Student name */}
-                <label className="flex flex-col gap-1">
+
+                {/* Student info */}
+                <div className="px-6">
+                    <h2 className="text-lg font-semibold text-white mb-2">Student Information</h2>
+                    <div className="border border-zinc-800 rounded-xl p-4 space-y-4">
+                    <label className="flex flex-col gap-1">
                     Student name:
                     <input 
                         type="text" 
@@ -175,7 +239,6 @@ export default function EnrollmentForm(){
                         value={studentName}
                         onChange={(e) => setStudentName(e.target.value)} />
                 </label>
-
                 <label className="flex flex-col">
                     ISU Email:
                     <input 
@@ -186,7 +249,6 @@ export default function EnrollmentForm(){
                         value={email}
                         onChange={(e) => setEmail(e.target.value)} />
                 </label>
-
                 <label className="flex flex-col">
                     Major:
                     <input 
@@ -196,7 +258,6 @@ export default function EnrollmentForm(){
                         value={major}
                         onChange={(e) => setMajor(e.target.value)} required /> 
                 </label>
-
                 <label className="flex flex-col">
                     Year in school:
                     <select 
@@ -212,8 +273,25 @@ export default function EnrollmentForm(){
                         <option value="Graduate student">Graduate student</option>
                     </select>
                 </label>
-
                 <label className="flex flex-col">
+                    Phone:
+                    <input
+                        type="tel"
+                        name="phone"
+                        className="input-field"
+                        placeholder="(555) 555-5555"
+                        value={phone}
+                        onChange={handlePhoneChange} required></input>
+                </label>
+                </div>
+                </div>
+
+                {/* Course information*/}
+                <div className="px-6 mt-6">
+                    <h2 className="text-lg font-semibold text-white mb-2">Course Selection & Preferences</h2>
+                    <div className="border border-zinc-800 rounded-xl space-y-4 p-4">
+
+                    <label className="flex flex-col">
                     Course:
                     <select 
                         name="course"
@@ -226,18 +304,44 @@ export default function EnrollmentForm(){
                         ))}
                     </select>
                 </label>
-
+                
                 <label className="flex flex-col">
-                    Phone:
-                    <input
-                        type="tel"
-                        name="phone"
-                        className="input-field"
-                        placeholder="(555) 555-5555"
-                        value={phone}
-                        onChange={handlePhoneChange} required></input>
+                Delivery preference:
+                <select 
+                    name="mode"
+                    className="input-field"
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value)}>
+                        <option>No preference</option>
+                        <option>In-person</option>
+                        <option>Online</option>
+                    </select>
                 </label>
 
+                <label className="flex flex-col">
+                Preferred class times (optional):
+                <input
+                    type="text"
+                    name="preferredTimes"
+                    placeholder="e.g., Weeknights after 6pm, Wed mornings"
+                    className="input-field"
+                    value={preferredTimes}
+                    onChange={(e) => setPreferredTimes(e.target.value)}/>
+                </label>
+
+                <label className="flex flex-col">
+                    Notes for the instructor (optional):
+                    <textarea
+                        name="notes"
+                        rows={3}
+                        className="input-field"
+                        placeholder="Anything the instructor should know..."
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}/>
+                </label>
+
+                </div>
+                </div>
                 <button type="submit" className="bg-rose-500 hover:bg-rose-600 p-2 rounded font-semibold">
                     Submit
                 </button>
