@@ -1,6 +1,6 @@
 // EnrollmentForm.jsx (by Sara Theriault)
 import {useEffect, useState, useMemo} from "react";
-import {useParams, useNavigate} from "react-router-dom";
+import {useParams, useNavigate, useLocation} from "react-router-dom";
 
 export default function EnrollmentForm(){
     //form fields
@@ -22,9 +22,18 @@ export default function EnrollmentForm(){
     const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState("");
+    const [selectedCourse, setSelectedCourse] = useState(null);
 
     const {id} = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Capture course data passed from CourseDetails
+    useEffect(() => {
+        if (location.state?.course) {
+            setSelectedCourse(location.state.course);
+        }
+    }, [location.state]);
 
     useEffect(() => {
         const ac = new AbortController();
@@ -134,8 +143,14 @@ export default function EnrollmentForm(){
 
     function handleProceedToPayment(){
         if(!confirmation) return;
+        const courseData = selectedCourse || byId[confirmation.courseId];
         navigate(`/course/${confirmation.courseId}/pay`, {
             state: {
+                course: courseData,
+                user: {
+                    name: confirmation.studentName,
+                    email: confirmation.email,
+                },
                 studentName: confirmation.studentName,
                 email: confirmation.email,
                 major: confirmation.major,
