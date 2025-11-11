@@ -1,6 +1,6 @@
 // CourseDetails - Author: Griffin Volquartsen
 
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
 function CourseDetails({ course: propCourse, onBack }) {
@@ -83,6 +83,14 @@ function CourseDetails({ course: propCourse, onBack }) {
                 <p className="mb-4 text-gray-600">{course.description}</p>
                 <p className="mb-2 text-gray-700">Duration: {course.duration}</p>
                 <p className="text-xl font-bold mb-4 text-gray-900">${course.price}</p>
+
+                <Link
+                    to={`/course/${course.id}/enroll`}
+                    state={{ course }}
+                    className="inline-block bg-rose-600 hover:bg-rose-500 text-white px-6 py-2 rounded-md"
+                >
+                    Enroll
+                </Link>
             </div>
         </div>
     );
