@@ -46,8 +46,3 @@ Member 2 - Griffin Volquartsen: Responsibilities
 
 The design is fully responsive, adapting to tablet and desktop screens. We used Tailwind CSS utility classes for all styling to maintain consistency and speed up development. The layout is clean and modern, prioritizing a seamless user flow from discovery to enrollment.
 
-## Demo Video
-
-- Add the link to your 3-minute demo video here.
-
-
